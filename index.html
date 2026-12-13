@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сияние Блеск</title>
+<style>
+:root{--ink:#152a5c;--blue:#2f5bea;--sky:#cfe8ff;--paper:#f2f6fb;--grey:#5b6785;--line:#152a5c18}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 "Avenir Next",system-ui,-apple-system,sans-serif;padding-bottom:120px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{width:min(760px,100% - 32px);margin-inline:auto}
+header{background:linear-gradient(160deg,#fff 0%,var(--sky) 100%);padding:20px 0 44px;border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;top:-40%;bottom:-40%;width:90px;left:-160px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(18deg);animation:shine 1.6s .3s ease-in-out forwards;pointer-events:none}
+@keyframes shine{to{left:110%}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:22px;fill:var(--blue)}
+.call{color:var(--ink);text-decoration:none;background:#fff;border-radius:99px;padding:9px 18px;font-weight:600;box-shadow:0 2px 10px #152a5c14;white-space:nowrap}
+h1{font-size:clamp(32px,8vw,54px);line-height:1.06;letter-spacing:-.03em;margin:34px 0 12px;max-width:13ch}
+header p{color:var(--grey);max-width:44ch}
+nav{position:sticky;top:0;z-index:2;background:var(--paper);padding:12px 0}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:600;font-size:15px}
+section.group{scroll-margin-top:64px}
+h2{font-size:23px;letter-spacing:-.02em;margin:20px 0 10px}
+.list{background:#fff;border-radius:22px;box-shadow:0 6px 24px #152a5c0f;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-top:1px solid var(--line);transition:background .2s}
+.row:first-child{border-top:0}
+.row.on{background:#eaf2ff}
+.row>div:first-child{min-width:0}
+.name{font-weight:600;display:block}
+.price{color:var(--grey);font-size:15px}
+.add{flex:none;border:2px solid var(--blue);color:var(--blue);background:#fff;border-radius:99px;padding:7px 16px;font-weight:700}
+.qty{flex:none;display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;line-height:1}
+.qty input{width:58px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:7px 4px;background:#fff;font-weight:700}
+.unit{font-size:14px;color:var(--grey)}
+.remove{background:none;border:0;color:var(--grey);font-size:22px;padding:4px 8px}
+.bar{position:fixed;z-index:3;left:12px;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:22px;padding:12px 14px 12px 20px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px #152a5c40}
+.bar b{display:block;font-size:21px}
+.bar small{display:block;color:#b9c6e8;font-size:12px}
+.btn{display:block;text-align:center;text-decoration:none;border:2px solid var(--blue);border-radius:99px;padding:13px 22px;background:var(--blue);color:#fff;font-weight:700}
+.bar .btn{white-space:nowrap}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.wide{width:100%;margin-top:10px}
+.back{background:none;border:0;padding:8px 0;margin-top:16px;font-weight:700}
+pre{white-space:pre-wrap;font:inherit;background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 24px #152a5c0f}
+.field{display:block;margin-bottom:12px;font-weight:600}
+.field input,.field textarea{width:100%;margin-top:6px;padding:13px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:400}
+.error{display:block;color:#a3322b;font-size:15px;font-weight:400}
+.hint{color:var(--grey);margin-top:8px;text-align:center}
+footer{color:var(--grey);font-size:14px;margin:28px 0}
+@media (max-width:430px){.row{padding:14px;gap:8px}.add{padding:6px 12px;font-size:15px}.qty{gap:4px}.qty button{width:32px;height:32px}.qty input{width:46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg><span id="name">Сияние Блеск</span></div>
+    <a class="call" id="call">Позвонить</a>
+  </div>
+  <h1>Чистый дом и свежие вещи</h1>
+  <p>Уборка, химчистка и стирка. Выберите услуги и сразу увидите примерную стоимость.</p>
+  <p id="place"></p>
+</div></header>
+
+<main>
+  <div id="view-main">
+    <nav aria-label="Разделы"><div class="wrap" id="tabs"></div></nav>
+    <div class="wrap">
+      <div id="services"></div>
+      <footer>Все цены указаны «от». Точную стоимость назовём по фото или видео.<br>Демонстрация, не официальный сайт. <a id="owner" href="/admin" style="color:inherit" hidden>Для владельца</a></footer>
+    </div>
+  </div>
+
+  <section id="view-form" class="wrap" hidden>
+    <button class="back" data-go="main">← Назад к услугам</button>
+    <h2>Ваша заявка</h2>
+    <pre id="summary"></pre>
+    <form id="form" novalidate style="margin-top:16px">
+      <label class="field">Имя<input name="client" autocomplete="given-name" maxlength="40"><span class="error"></span></label>
+      <label class="field">Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 912 345-67-89"><span class="error"></span></label>
+      <label class="field">Адрес<input name="address" autocomplete="street-address" maxlength="120"><span class="error"></span></label>
+      <label class="field">Желаемая дата<input name="date" type="date"><span class="error"></span></label>
+      <label class="field">Комментарий (необязательно)<textarea name="comment" rows="3" maxlength="300"></textarea></label>
+      <button class="btn wide">Дальше</button>
+    </form>
+  </section>
+
+  <section id="view-send" class="wrap" hidden>
+    <button class="back" data-go="form">← Исправить</button>
+    <h2>Осталось отправить</h2>
+    <pre id="text"></pre>
+    <a class="btn wide" id="telegram" target="_blank" rel="noopener">Отправить в Telegram</a>
+    <p class="hint">Пришлите в тот же чат фото или видео, чтобы мы назвали точную цену.</p>
+    <button class="btn light wide" id="copy">Скопировать заявку</button>
+    <a class="btn light wide" id="call2">Позвонить</a>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div><b id="total">0 ₽</b><small id="count">Добавьте услуги из списка</small></div>
+  <button class="btn" id="next" disabled>Оформить</button>
+</div>
+
+<script src="calc.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const chosen = new Map();
+let config, message = "";
+
+function make(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function refresh() {
+  const {total} = order(config.services, chosen);
+  const part = total.includes("остальное");
+  $("total").textContent = !chosen.size ? "0 ₽" : total === "уточним" ? "Цену уточним" : total.split(" + ")[0];
+  $("count").textContent = !chosen.size ? "Добавьте услуги из списка" : `Выбрано услуг: ${chosen.size}` + (part ? ", часть цены уточним" : "");
+  $("next").disabled = !chosen.size;
+}
+
+function row(s) {
+  const box = make("div", undefined, "row"), info = make("div");
+  info.append(make("span", s.name, "name"), make("span", s.price ? `от ${rub(s.price)} за ${s.unit}` : "цена по запросу", "price"));
+  const add = make("button", "Добавить", "add");
+  add.type = "button";
+  const qty = make("div", undefined, "qty");
+  qty.hidden = true;
+  const input = make("input");
+  input.inputMode = "numeric"; input.maxLength = 5;
+  input.setAttribute("aria-label", `${s.name}: ${s.unit === "м²" ? "площадь в м²" : "количество"}`);
+  const set = v => { input.value = v; chosen.set(s.id, v); refresh(); };
+  const drop = () => { chosen.delete(s.id); qty.hidden = true; add.hidden = false; box.classList.remove("on"); refresh(); add.focus(); };
+  input.oninput = () => { chosen.set(s.id, input.value); refresh(); };
+
+  if (s.unit === "м²") {
+    input.placeholder = "0";
+    const x = make("button", "×", "remove");
+    x.type = "button"; x.setAttribute("aria-label", "Убрать " + s.name); x.onclick = drop;
+    qty.append(input, make("span", "м²", "unit"), x);
+  } else {
+    const minus = make("button", "−"), plus = make("button", "+");
+    minus.type = plus.type = "button";
+    minus.setAttribute("aria-label", "Меньше"); plus.setAttribute("aria-label", "Больше");
+    minus.onclick = () => Number(input.value) > 1 ? set(String(Number(input.value) - 1)) : drop();
+    plus.onclick = () => set(String((Number(input.value) || 0) + 1));
+    qty.append(minus, input, plus);
+  }
+  add.onclick = () => {
+    add.hidden = true; qty.hidden = false; box.classList.add("on");
+    set(s.unit === "м²" ? "" : "1");
+    if (s.unit === "м²") input.focus();
+  };
+  box.append(info, add, qty);
+  return box;
+}
+
+function show(view) {
+  ["main", "form", "send"].forEach(v => $("view-" + v).hidden = v !== view);
+  $("bar").hidden = view !== "main";
+  scrollTo({top: 0, behavior: "instant"});
+}
+
+const phoneOk = v => /^[78]\d{10}$/.test(v.replace(/[\s()+-]/g, ""));
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const v = Object.fromEntries(["client", "phone", "address", "date", "comment"].map(k => [k, f[k].value.trim()]));
+  const errors = {
+    client: /^[A-Za-zА-Яа-яЁё]{2,}([ -][A-Za-zА-Яа-яЁё]+)*$/.test(v.client) ? "" : "Напишите имя: минимум 2 буквы",
+    phone: phoneOk(v.phone) ? "" : "Нужно 11 цифр, первая 7 или 8",
+    address: v.address.length >= 5 ? "" : "Напишите адрес",
+    date: v.date && v.date >= today() ? "" : "Выберите сегодняшнюю или будущую дату",
+  };
+  for (const [key, text] of Object.entries(errors)) f[key].parentElement.querySelector(".error").textContent = text;
+  if (Object.values(errors).some(Boolean)) return;
+
+  const {rows, total} = order(config.services, chosen);
+  message = ["Заявка: " + config.name, ...rows, `Итого: ${total}`,
+    `Имя: ${v.client}`, `Телефон: ${v.phone}`, `Адрес: ${v.address}`,
+    `Дата: ${v.date.split("-").reverse().join(".")}`, `Комментарий: ${v.comment || "—"}`].join("\n");
+  $("text").textContent = message;
+  $("telegram").href = `https://t.me/${config.telegram}?text=${encodeURIComponent(message)}`;
+  $("copy").textContent = "Скопировать заявку";
+  show("send");
+};
+
+$("next").onclick = () => {
+  const {rows, total} = order(config.services, chosen);
+  $("summary").textContent = rows.join("\n") + `\nИтого: ${total}`;
+  show("form");
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(message); $("copy").textContent = "Скопировано ✓"; }
+  catch { $("copy").textContent = "Выделите текст выше и скопируйте"; }
+};
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+
+(async () => {
+  config = await (await fetch("config.json", {cache: "no-store"})).json();
+  $("name").textContent = document.title = config.name;
+  $("place").textContent = `${config.city}, ${config.hours}`;
+  $("call").href = $("call2").href = "tel:" + config.phone;
+  $("form").elements.date.min = today();
+  $("owner").hidden = !["127.0.0.1", "localhost"].includes(location.hostname);
+  [...new Set(config.services.map(s => s.group))].forEach((group, i) => {
+    const link = make("a", group); link.href = "#g" + i; $("tabs").append(link);
+    const section = make("section", undefined, "group"); section.id = "g" + i;
+    const list = make("div", undefined, "list");
+    list.append(...config.services.filter(s => s.group === group).map(row));
+    section.append(make("h2", group), list); $("services").append(section);
+  });
+})();
+</script>
+</body>
+</html>
