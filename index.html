@@ -97,10 +97,10 @@ footer{color:var(--grey);font-size:14px;margin:28px 0}
 
   <section id="view-send" class="wrap" hidden>
     <button class="back" data-go="form">← Исправить</button>
-    <h2>Осталось отправить</h2>
+    <h2>Заявка готова</h2>
     <pre id="text"></pre>
     <a class="btn wide" id="telegram" target="_blank" rel="noopener">Отправить в Telegram</a>
-    <p class="hint">Пришлите в тот же чат фото или видео, чтобы мы назвали точную цену.</p>
+    <p id="tgHint" class="hint">Пришлите в тот же чат фото или видео, чтобы мы назвали точную цену.</p>
     <button class="btn light wide" id="copy">Скопировать заявку</button>
     <a class="btn light wide" id="call2">Позвонить</a>
   </section>
@@ -195,7 +195,10 @@ $("form").onsubmit = e => {
     `Имя: ${v.client}`, `Телефон: ${v.phone}`, `Адрес: ${v.address}`,
     `Дата: ${v.date.split("-").reverse().join(".")}`, `Комментарий: ${v.comment || "—"}`].join("\n");
   $("text").textContent = message;
-  $("telegram").href = `https://t.me/${config.telegram}?text=${encodeURIComponent(message)}`;
+  // Ник не указан в config.json: кнопку прячем и честно пишем, что это демо
+  $("telegram").hidden = !config.telegram;
+  if (config.telegram) $("telegram").href = `https://t.me/${config.telegram}?text=${encodeURIComponent(message)}`;
+  else $("tgHint").textContent = "Это демо: заявка никуда не отправлена.";
   $("copy").textContent = "Скопировать заявку";
   show("send");
 };
